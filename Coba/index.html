@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div id="lock">
+  <h3>Login</h3>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="unlock()">Masuk</button>
+</div>
+
+<div id="app" style="display:none">
+
+<h2>Finance Tracker</h2>
+
+<form id="form">
+  <input type="date" id="tanggal" required>
+  <select id="jenis">
+    <option value="Masuk">Pemasukan</option>
+    <option value="Keluar">Pengeluaran</option>
+  </select>
+  <select id="kategori">
+    <option>Makan</option>
+    <option>Transport</option>
+    <option>Hiburan</option>
+    <option>Tagihan</option>
+    <option>Tabungan</option>
+  </select>
+  <input type="number" id="nominal" placeholder="Nominal" required>
+  <input type="text" id="catatan" placeholder="Catatan">
+  <button type="submit">Simpan</button>
+</form>
+
+<hr>
+
+<select id="bulanSelect"></select>
+
+<p>Pemasukan: Rp <span id="masukEl">0</span></p>
+<p>Pengeluaran: Rp <span id="keluarEl">0</span></p>
+<p>Saldo: Rp <span id="saldoEl">0</span></p>
+
+<canvas id="grafik"></canvas>
+
+<button onclick="exportPDF()">Export PDF</button>
+<button onclick="backupData()">Backup JSON</button>
+<input type="file" onchange="restoreData(event)">
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
